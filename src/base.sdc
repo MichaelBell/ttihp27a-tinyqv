@@ -32,3 +32,13 @@ set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max 2 {uo_out}
 
 # Ignore switch of setup/ctrl mux on QSPI output paths
 set_false_path -from i_rst_reg_n -to {uio_oe uio_out}
+
+# Game clock
+create_clock [get_pins game_clk_buf/X] -name game_clk -period 1000
+set_clock_uncertainty $::env(CLOCK_UNCERTAINTY_CONSTRAINT) game_clk
+set_clock_transition $::env(CLOCK_TRANSITION_CONSTRAINT) game_clk
+
+set_false_path -from [get_clocks clk] -to [get_clocks game_clk]
+set_false_path -from [get_clocks game_clk] -to [get_clocks clk]
+
+set_propagated_clock [all_clocks]

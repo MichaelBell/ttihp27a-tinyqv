@@ -33,17 +33,10 @@ project:
     - "tinyQV/cpu/time.v"
     - "tinyQV/cpu/internal_ram.v"
     - "tinyQV/peri/uart/uart_tx.v"
-    - "peripherals.v"
-    - "peri_byte_empty.v"
-    - "peri_full_empty.v"
-    - "user_peripherals/uart/peri_uart.v"
-    - "user_peripherals/uart/uart_rx.v"
-    - "user_peripherals/uart/uart_tx.v"
-    - "user_peripherals/spi.v"
-    - "user_peripherals/game_pmod.v"
-    - "user_peripherals/matt_pwm/matt_pwm.v"
-    - "user_peripherals/matt_pwm/pwm_strobe_gen.v"
-    - "user_peripherals/matt_pwm/pwm.v"
+    - "tinyQV/peri/uart/uart_rx.v"
+    - "tinyQV/peri/spi/spi.v"
+    - "tinyQV/peri/pwm/pwm.v"
+    - "tinyQV/peri/ttgame/ttgame.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
