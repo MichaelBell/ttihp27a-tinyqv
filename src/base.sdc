@@ -28,13 +28,13 @@ set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max $spi_clk_setup_dela
 
 # Delays on user outputs
 set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -min 1 {uo_out}
-set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max 2 {uo_out}
+set_output_delay -clock [get_clocks $::env(CLOCK_PORT)] -max 1 {uo_out}
 
 # Ignore switch of setup/ctrl mux on QSPI output paths
 set_false_path -from i_rst_reg_n -to {uio_oe uio_out}
 
 # Game clock
-create_clock [get_pins game_clk_buf/X] -name game_clk -period 1000
+create_clock [get_pins game_clk_buf/Y] -name game_clk -period 1000
 set_clock_uncertainty $::env(CLOCK_UNCERTAINTY_CONSTRAINT) game_clk
 set_clock_transition $::env(CLOCK_TRANSITION_CONSTRAINT) game_clk
 

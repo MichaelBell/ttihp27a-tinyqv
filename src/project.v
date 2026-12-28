@@ -47,11 +47,10 @@ module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
     wire rst_reg_n;
 /* verilator lint_off PINMISSING */
     (* keep *)
-    sg13cmos5l_dfrbpq_2 i_rst_reg_n (
-        .CLK(!clk),
+    sg13cmos5l7t_dfxtn_1 i_rst_reg_n (
+        .CLK_N(clk),
         .D(rst_n),
-        .Q(rst_reg_n),
-        .RESET_B(1'b1)
+        .Q(rst_reg_n)
     );
 /* verilator lint_on PINMISSING */
 `endif
@@ -112,7 +111,7 @@ module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
 `else    
     (* keep *) wire game_clk;
 /* verilator lint_off PINMISSING */
-    (* keep *) sg13cmos5l_buf_8 game_clk_buf(.X(game_clk), .A(ui_in[5]));
+    (* keep *) sg13cmos5l7t_buf_8 game_clk_buf(.Y(game_clk), .A(ui_in[5]));
 /* verilator lint_on PINMISSING */
 `endif
 
