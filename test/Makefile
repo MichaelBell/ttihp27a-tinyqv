@@ -26,9 +26,18 @@ PDK ?= ihp-sg13cmos5l
 PDK_CELL_PREFIX = $(patsubst ihp-%,%,$(PDK))
 PDK_LIBS_REF = $(PDK_ROOT)/$(PDK)/libs.ref
 VERILOG_SOURCES += $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_io/verilog/$(PDK_CELL_PREFIX)_io.v
+# The GDS action packages the 7-track simulation model with its submission.
+SCL_7T_MODEL := $(wildcard $(PWD)/../tt_submission/scl/sg13cmos5l7t.v)
+ifeq ($(STD_CELL_LIBRARY),sg13cmos5l7t)
+SCL_7T_MODEL := $(or $(SCL_7T_MODEL),$(PDK_LIBS_REF)/sg13cmos5l7t/verilog/sg13cmos5l7t.v)
+endif
+ifneq ($(SCL_7T_MODEL),)
+VERILOG_SOURCES += $(SCL_7T_MODEL)
+else
 # Newer PDK versions ship the UDP (user-defined primitive) models in a separate file
 VERILOG_SOURCES += $(wildcard $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_stdcell/verilog/$(PDK_CELL_PREFIX)_udp.v)
 VERILOG_SOURCES += $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_stdcell/verilog/$(PDK_CELL_PREFIX)_stdcell.v
+endif
 
 # this gets copied in by the GDS action workflow
 VERILOG_SOURCES += $(PWD)/gate_level_netlist.v

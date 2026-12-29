@@ -7,16 +7,17 @@ on:
 jobs:
   gds:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          persist-credentials: false
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp27a
-        with:
-          pdk: ihp-sg13cmos5l # or ihp-sg13g2
+        uses: ./.github/actions/gds-ihp7t
 
   precheck:
     needs: gds
