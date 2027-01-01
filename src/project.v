@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
+module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=64000) (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path - only some bits used
@@ -20,6 +20,7 @@ module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
     localparam PERI_NONE = 5'h1F;
     localparam PERI_GPIO_OUT = 5'h0;
     localparam PERI_GPIO_IN = 5'h1;
+    localparam PERI_ID = 4'h2;
     localparam PERI_GPIO_OUT_SEL = 5'h3;
     localparam PERI_UART = 5'h4;
     localparam PERI_UART_STATUS = 5'h5;
@@ -234,6 +235,7 @@ module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
     // Read data
     always @(*) begin
         case (connect_peripheral)
+            PERI_ID:          data_from_read = "I701";
             PERI_GPIO_OUT:    data_from_read = {24'h0, uo_out};
             PERI_GPIO_IN:     data_from_read = {24'h0, ui_in};
             PERI_GPIO_OUT_SEL:data_from_read = {22'h0, gpio_out_sel};
@@ -282,7 +284,7 @@ module tt_um_MichaelBell_tinyQV #(parameter CLOCK_KHZ=32000) (
         .uart_rx_data(uart_rx_data) 
     );
 
-    uart_tx #(.CLK_HZ(64_000_000), .BIT_RATE(4_000_000)) i_debug_uart_tx(
+    uart_tx #(.CLK_HZ(64_000_000), .BIT_RATE(1_000_000)) i_debug_uart_tx(
         .clk(clk),
         .resetn(rst_reg_n),
         .uart_txd(debug_uart_txd),
